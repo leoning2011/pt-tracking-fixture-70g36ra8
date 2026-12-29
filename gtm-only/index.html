@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KDRLTMBJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTM 独立安装测试 · 70g36ra8</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    dl {display:grid;grid-template-columns:1fr auto;gap:10px 16px}
+    dd {margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+    dt,dd {border-bottom:1px solid var(--pale);padding:4px 0}
+  </style>
+</head>
+<body>
+<main>
+  <header>TRACKING LAB　/　70g36ra8</header>
+  <article>
+    <small>GTM-KDRLTMBJ</small>
+    <h1>GTM 独立安装测试</h1>
+    <p>页面只预置 Google 跟踪代码管理器。下方显示当前浏览器可见的加载情况。</p>
+    <dl>
+      <dt>已完成的 gtm.js 资源条目</dt><dd id="resources">—</dd>
+      <dt>测试容器已就绪</dt><dd id="container">—</dd>
+      <dt>当前档案的基础代码份数</dt><dd id="tags">—</dd>
+      <dt>当前档案已初始化</dt><dd id="ready">—</dd>
+    </dl>
+    <div class="actions"><button type="button" class="primary" id="sample">查看样品说明</button></div>
+    <output id="result" role="status">等待点击</output>
+  </article>
+  <footer>资源条目数无法证明代码执行成功。实际收数请在报表中核实。</footer>
+</main>
+<script>
+(() => {
+  const put = (id, value) => { document.getElementById(id).textContent = String(value); };
+  function readStatus() {
+    const resources = performance.getEntriesByType('resource').filter(entry =>
+      entry.responseEnd > 0 && entry.name === 'https://www.googletagmanager.com/gtm.js?id=GTM-KDRLTMBJ'
+    );
+    const tags = Array.from(document.scripts).filter(tag =>
+      tag.src && new URL(tag.src).hostname === 'devjs.ptengine.com' && new URL(tag.src).pathname === '/70g36ra8.js'
+    );
+    put('resources', resources.length);
+    put('container', window.google_tag_manager?.['GTM-KDRLTMBJ'] ? '是' : '否');
+    put('tags', tags.length);
+    put('ready', window.ptengine?.__sids?.includes('70g36ra8') ? '是' : '否');
+  }
+  readStatus();
+  window.addEventListener('load', readStatus);
+  const timer = setInterval(readStatus, 1000);
+  setTimeout(() => { clearInterval(timer); readStatus(); }, 60000);
+  document.getElementById('sample').addEventListener('click', () => {
+    put('result', '样品为海松绿随行笔记本，A6 方格内页。');
+  });
+})();
+</script>
+</body>
+</html>
