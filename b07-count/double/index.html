@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B07 · 双标签 · 资源观测</title>
+  <!-- Ptengine Tag -->
+  <script src="https://devjs.ptengine.com/70g36ra8.js"></script>
+  <!-- End Ptengine Tag -->
+  <!-- Ptengine Tag -->
+  <script src="https://devjs.ptengine.com/70g36ra8.js"></script>
+  <!-- End Ptengine Tag -->
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    dl {display:grid;grid-template-columns:1fr auto;gap:10px 16px}
+    dd {margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+    dt,dd {border-bottom:1px solid var(--pale);padding:4px 0}
+  </style>
+</head>
+<body>
+<main>
+  <header>TRACKING LAB　/　B07</header>
+  <article>
+    <small>RESOURCE TIMING</small>
+    <h1>双标签 · 前 10 秒</h1>
+    <p>按导航开始后 10 秒内完成的 Ptengine 资源条目统计。期间请保持页面打开。</p>
+    <dl>
+      <dt>基础标签数量</dt><dd id="tags">—</dd>
+      <dt>当前档案初始化就绪</dt><dd id="ready">—</dd>
+      <dt>Ptengine 资源总数</dt><dd id="total">—</dd>
+      <dt>采集接口资源</dt><dd id="collect">—</dd>
+      <dt>基础 SDK 资源</dt><dd id="sdk">—</dd>
+      <dt>其他 Ptengine 资源</dt><dd id="other">—</dd>
+    </dl>
+    <output id="result" role="status">观测中</output>
+  </article>
+  <footer>仅统计浏览器可见的资源条目。缓存和请求合并会影响计数。条目数不能证明服务端入库、PV 数或去重结果。</footer>
+</main>
+<script>
+(() => {
+  const put = (key, value) => { document.getElementById(key).textContent = String(value); };
+  const base = 'https://devjs.ptengine.com/70g36ra8.js';
+  put('tags', Array.from(document.scripts).filter(s => s.src === base).length);
+  function finish() {
+    const remaining = 10000 - performance.now();
+    if (remaining > 0) { setTimeout(finish, Math.ceil(remaining)); return; }
+    let collect = 0, sdk = 0, other = 0;
+    for (const entry of performance.getEntriesByType('resource')) {
+      if (entry.startTime >= 10000 || entry.responseEnd > 10000 || entry.responseEnd <= 0) continue;
+      const { hostname, pathname } = new URL(entry.name);
+      if (!/(^|\.)ptengine\.(com|cn|jp|ai)$/.test(hostname)) continue;
+      if (hostname === 'statsdev.ptengine.com' && pathname === '/collect') collect++;
+      else if (hostname === 'devjs.ptengine.com' && pathname === '/70g36ra8.js') sdk++;
+      else other++;
+    }
+    put('ready', window.ptengine?.__sids?.includes('70g36ra8') ? '是' : '未确认');
+    put('total', collect + sdk + other);
+    put('collect', collect);
+    put('sdk', sdk);
+    put('other', other);
+    put('result', '观测完成 · 已固定前 10 秒的资源计数');
+  }
+  finish();
+})();
+</script>
+</body>
+</html>
