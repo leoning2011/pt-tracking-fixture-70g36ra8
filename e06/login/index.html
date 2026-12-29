@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Cache-Control" content="no-store">
-  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>E06 · 自动扫描登录墙模拟 · 无法输入，不收集凭据</title>
+  <title>E06 · 公开样品说明</title>
   <!-- Ptengine Tag -->
   <script src="https://devjs.ptengine.com/70g36ra8.js"></script>
   <!-- End Ptengine Tag -->
@@ -14,13 +13,17 @@
 <body>
 <main>
   <article>
-    <small>E06　/　STATIC TEST</small>
-    <h1>自动扫描登录墙模拟</h1>
-    <p><strong>无法输入，不收集凭据。</strong>本页仅供测试自动扫描提示。下方控件已禁用，无需登录。</p>
-    <form inert autocomplete="off">
-      <input type="password" disabled autocomplete="off" aria-label="已禁用的模拟控件">
-    </form>
+    <small>E06　/　PUBLIC SAMPLE</small>
+    <h1>海松绿随行笔记本</h1>
+    <p>点击下方按钮查看样品规格，无需注册或填写信息。</p>
+    <button id="fixture-sample-guide" type="button">领取样品说明</button>
+    <p id="fixture-status" role="status" aria-live="polite"></p>
   </article>
 </main>
+<script>
+  document.getElementById('fixture-sample-guide').addEventListener('click', function () {
+    document.getElementById('fixture-status').textContent = '样品规格为 A6，内页采用 5 毫米方格，封面为海松绿。';
+  });
+</script>
 </body>
 </html>
