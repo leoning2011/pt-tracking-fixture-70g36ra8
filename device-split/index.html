@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>双端购物袋 · 样品商店</title>
+  <!-- Ptengine Tag -->
+  <script src="https://devjs.ptengine.com/70g36ra8.js"></script>
+  <!-- End Ptengine Tag -->
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .mobile-only { display: none; }
+    @media (max-width: 767px) {
+      .desktop-only { display: none; }
+      .mobile-only { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>TRACKING LAB　/　70g36ra8</header>
+  <article>
+    <small class="desktop-only">E08　/　电脑端 · PC</small>
+    <small class="mobile-only">E08　/　移动端 · 手机</small>
+    <h1>样品商店</h1>
+    <p>点击按钮可查看本次操作来自哪个入口。这里只展示测试反馈，不会生成订单。</p>
+    <div class="product">
+      <div class="book" aria-hidden="true"></div>
+      <div><b>海松绿随行笔记本</b>A6 · 方格内页 · 试用品</div>
+    </div>
+    <div class="actions">
+      <button type="button" id="bag-desktop" class="primary desktop-only">加入测试购物袋</button>
+      <button type="button" id="bag-mobile" class="primary mobile-only">加入测试购物袋</button>
+    </div>
+    <output id="fixture-status" role="status" aria-live="polite">等待操作。</output>
+  </article>
+  <footer><span>本页已放置统计代码 · 仅限测试</span></footer>
+</main>
+<script>
+  const feedback = document.getElementById('fixture-status');
+  for (const button of document.querySelectorAll('.actions button')) {
+    button.addEventListener('click', () => {
+      feedback.textContent = '最近一次点击来自 #' + button.id + '。未生成订单。';
+    });
+  }
+</script>
+</body>
+</html>
