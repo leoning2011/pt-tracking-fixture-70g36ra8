@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>跨域起点 · 布码测试</title>
+  <!-- Ptengine Tag -->
+  <script src="https://devjs.ptengine.com/70g36ra8.js"></script>
+  <!-- End Ptengine Tag -->
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/fixture.js"></script>
+</head>
+<body>
+<main>
+  <header>TRACKING LAB　/　70g36ra8</header>
+  <article>
+    <small>05　/　CROSS DOMAIN</small>
+    <h1>跨域起点</h1>
+    <p>普通链接和带标记链接都前往第二个站点。对比跳转后的网址、访次和来源。</p>
+    <div class="actions">
+      <a data-run data-cross-host href="https://datatest11.ptmind.com/xinghua_test/buma/tracking-70g36ra8-suite/cross-target/?fixture=cross#destination">跨域普通链接</a>
+      <a data-run data-cross-host data-pt-crossDomain href="https://datatest11.ptmind.com/xinghua_test/buma/tracking-70g36ra8-suite/cross-target/?fixture=marked#destination">跨域标记链接</a>
+      <a data-run href="../cross-target/?fixture=same#destination">同域对照</a>
+      <a href="#fixture-status">停留本页</a>
+    </div>
+    <output id="fixture-status" role="status" aria-live="polite">第二个站点为 datatest11.ptmind.com。</output>
+  </article>
+  <footer><span>本页已放置统计代码 · 仅限测试</span><a data-run href="../">返回测试目录</a></footer>
+</main>
+</body>
+</html>

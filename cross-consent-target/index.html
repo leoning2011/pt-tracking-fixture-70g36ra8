@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>跨域同意落地页 · 布码测试</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/fixture.js"></script>
+</head>
+<body data-consent="destination">
+<main>
+  <header>TRACKING LAB　/　70g36ra8</header>
+  <article>
+    <small>08　/　CONSENT</small>
+    <h1>跨域同意落地页</h1>
+    <p>本页独立选择，不沿用链接中的同意参数。接受后加载 Ptengine 统计代码，可能使用 Cookie。选择只在本标签页内保持，撤回后刷新页面，已发送的数据不会自动删除。</p>
+    <div class="actions">
+      <button type="button" id="fixture-consent-unset" data-action="unset">清空本页同意选择</button>
+      <button type="button" id="fixture-consent-deny" data-action="deny">拒绝统计</button>
+      <button type="button" id="fixture-consent-grant" data-action="grant" class="primary">接受统计</button>
+    </div><div id="destination"><div class="actions">
+      <button type="button" id="fixture-cross-consent-manual" data-action="manual" class="primary">触发落地事件</button>
+    </div></div>
+    <output id="fixture-status" role="status" aria-live="polite">未选择。</output>
+  </article>
+  <footer><span>本页按选择加载统计代码 · 仅限测试</span><a data-run href="../">返回测试目录</a></footer>
+</main>
+</body>
+</html>
