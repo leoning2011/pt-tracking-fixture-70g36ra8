@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>单端操作对照 · 样品商店</title>
+  <!-- Ptengine Tag -->
+  <script src="https://devjs.ptengine.com/70g36ra8.js"></script>
+  <!-- End Ptengine Tag -->
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <header>TRACKING LAB　/　70g36ra8</header>
+  <article>
+    <small id="fixture-device">E08</small>
+    <h1>样品商店</h1>
+    <p>点击按钮查看当前设备的模拟操作结果，不会生成订单或发送通知。</p>
+    <div class="product">
+      <div class="book" aria-hidden="true"></div>
+      <div><b>海松绿随行笔记本</b>A6 · 方格内页 · 试用品</div>
+    </div>
+    <div class="actions" id="fixture-actions"></div>
+    <output id="fixture-status" role="status" aria-live="polite">等待操作。</output>
+  </article>
+  <footer><span>本页已放置统计代码 · 仅限测试</span></footer>
+</main>
+<script>
+  const desktop = window.matchMedia('(min-width: 768px)');
+  const actions = document.getElementById('fixture-actions');
+  const device = document.getElementById('fixture-device');
+  const feedback = document.getElementById('fixture-status');
+
+  function renderAction() {
+    const isPC = desktop.matches;
+    const label = isPC ? '电脑端 · PC' : '移动端 · 手机';
+    device.textContent = 'E08　/　' + label;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'primary';
+    button.id = isPC ? 'bag-desktop' : 'notify-mobile';
+    button.textContent = isPC ? '加入购物袋' : '订阅到货提醒';
+    button.addEventListener('click', () => {
+      feedback.textContent = label + ' · 已模拟「' + button.textContent + '」 · #' + button.id;
+    });
+    actions.replaceChildren(button);
+    feedback.textContent = label + ' · 等待操作。';
+  }
+
+  renderAction();
+  desktop.addEventListener('change', renderAction);
+</script>
+</body>
+</html>
